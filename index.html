@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a23" />
+  <meta name="description" content="Plan balanced campus meals within your daily canteen budget." />
+  <title>PlateWise — Campus Meal Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PlateWise home"><span class="brand-mark">P</span><span>platewise<span class="brand-dot">.</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> MADE FOR CAMPUS LIFE</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR CAMPUS FOOD, FIGURED OUT</p>
+        <h1>Eat well.<br><em>Spend smart.</em></h1>
+        <p class="hero-sub">Build a balanced day of canteen meals that fits your budget, your preferences, and your schedule.</p>
+        <div class="hero-points"><span>✓ Budget-friendly</span><span>✓ Balanced picks</span><span>✓ Made for students</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="plate"><div class="plate-food food-rice"></div><div class="plate-food food-greens"></div><div class="plate-food food-curry"></div><div class="plate-food food-salad"></div></div>
+        <span class="floating-tag tag-budget">₹100 <small>daily budget</small></span>
+        <span class="floating-tag tag-balance">● Balanced plate</span>
+        <span class="sparkle sparkle-a">✳</span><span class="sparkle sparkle-b">✦</span>
+      </div>
+    </section>
+
+    <section class="planner-layout">
+      <aside class="control-card">
+        <div class="section-kicker">01 / YOUR PLAN</div>
+        <h2>Set your daily budget</h2>
+        <p class="muted">Let's find meals that work for you.</p>
+        <label class="field-label" for="budget">Daily budget <span>IN RUPEES</span></label>
+        <div class="budget-input"><span>₹</span><input id="budget" type="number" min="30" max="1000" value="100" step="10" /><span class="per-day">/ day</span></div>
+        <input id="budgetRange" class="range" type="range" min="30" max="300" step="5" value="100" />
+        <div class="range-labels"><span>₹30</span><span>₹300+</span></div>
+
+        <div class="form-divider"></div>
+        <div class="field-label">Food preference <span>CHOOSE ONE</span></div>
+        <div class="choice-grid" id="dietChoices">
+          <button class="choice active" data-diet="any"><span>🍽️</span>Anything</button>
+          <button class="choice" data-diet="veg"><span>🥬</span>Vegetarian</button>
+          <button class="choice" data-diet="vegan"><span>🌱</span>Vegan</button>
+          <button class="choice" data-diet="egg"><span>🥚</span>Eggetarian</button>
+        </div>
+        <div class="form-divider"></div>
+        <div class="field-label">What matters to you? <span>OPTIONAL</span></div>
+        <div class="checks">
+          <label><input type="checkbox" id="highProtein"> <span class="fake-check"></span> Higher protein</label>
+          <label><input type="checkbox" id="lightMeals"> <span class="fake-check"></span> Lighter meals</label>
+          <label><input type="checkbox" id="noSpicy"> <span class="fake-check"></span> Less spicy</label>
+        </div>
+        <button id="generateBtn" class="primary-btn">Find my meal plan <span>↗</span></button>
+        <p class="fine-print">Prices are illustrative estimates. Actual canteen prices may vary.</p>
+      </aside>
+
+      <section class="results" aria-live="polite">
+        <div class="results-heading">
+          <div><div class="section-kicker">02 / YOUR RECOMMENDATIONS</div><h2>Your plate, planned.</h2><p class="muted" id="resultSubtitle">A balanced sample day under ₹100.</p></div>
+          <div class="result-count"><strong id="planCount">3</strong><span>MEALS</span></div>
+        </div>
+        <div id="mealPlan" class="meal-plan"></div>
+        <div class="summary-card">
+          <div class="summary-top"><div><span class="summary-label">ESTIMATED DAILY TOTAL</span><div class="total-price" id="totalPrice">₹90 <small>/ ₹100</small></div></div><div class="budget-status" id="budgetStatus">₹10 left</div></div>
+          <div class="progress-track"><div id="budgetProgress" class="progress-fill"></div></div>
+          <div class="summary-bottom"><span><b id="balanceScore">Good</b> balance score</span><span id="remainingText">You stay ₹10 within budget</span></div>
+        </div>
+        <div class="tips-card"><span class="tip-icon">✳</span><div><strong>A small tip</strong><p id="tipText">Pair a filling staple with dal or another protein source and add vegetables when available.</p></div></div>
+        <button id="refreshBtn" class="secondary-btn">↻ Generate another combination</button>
+      </section>
+    </section>
+
+    <section class="how-section">
+      <div class="section-kicker">03 / THE IDEA</div><h2>Good food shouldn't be complicated.</h2>
+      <div class="how-grid">
+        <article><span>01</span><h3>Set a limit</h3><p>Enter what you can spend for the day. Your plan stays within that amount.</p></article>
+        <article><span>02</span><h3>Choose your food</h3><p>Pick a dietary preference and optional priorities to shape your suggestions.</p></article>
+        <article><span>03</span><h3>Make it balanced</h3><p>Get a practical mix of staples, protein-rich foods, and fruit or vegetables.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">P</span><span>platewise<span class="brand-dot">.</span></span></a><p>Thoughtful meals. Smarter campus days.</p><span>STUDENT PROJECT · 2026</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
